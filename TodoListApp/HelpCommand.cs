@@ -13,5 +13,6 @@ public class HelpCommand : ICommand
         Console.WriteLine("     done < idx > — отметить задачу выполненной");
         Console.WriteLine("     update < idx > \"new_text\" обновляет текст задачи");
         Console.WriteLine("     delete < idx > — удаление задачи");
+        Console.WriteLine("     status < idx > <статус> — изменить статус (InProgress, Completed и т.д.)");
     }
 }
