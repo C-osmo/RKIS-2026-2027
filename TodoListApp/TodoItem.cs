@@ -1,28 +1,30 @@
 ﻿using System;
+
+
 public enum TodoStatus
 {
     NotStarted,
     InProgress,
-    Completed, 
-    Postponed, 
-    Failed      
+    Completed,
+    Postponed,
+    Failed
 }
+
 public class TodoItem
 {
     public string Text { get; set; }
-    public bool IsDone { get; set; }
-    public DateTime LastUpdate { get; set; }
     public TodoStatus Status { get; set; }
+    public DateTime LastUpdate { get; set; }
+
     public TodoItem(string text)
     {
         Text = text;
-        IsDone = false;
+        Status = TodoStatus.NotStarted;
         LastUpdate = DateTime.Now;
     }
-
-    public void MarkDone()
+    public void SetStatus(TodoStatus status)
     {
-        IsDone = true;
+        Status = status;
         LastUpdate = DateTime.Now;
     }
 
@@ -34,14 +36,10 @@ public class TodoItem
 
     public string GetShortInfo()
     {
-
         string oneLine = Text.Replace("\r", "").Replace("\n", " ").Trim();
         if (oneLine.Length > 30) oneLine = oneLine.Substring(0, 30) + "...";
-
-        string status = IsDone ? "выполнена" : "не выполнена";
-        return $"{oneLine} | {status} | {LastUpdate:dd.MM.yyyy HH:mm}";
+        return $"{oneLine} | {Status} | {LastUpdate:dd.MM.yyyy HH:mm}";
     }
 
-    public string GetFullInfo() => $"{Text}\nСтатус: {(IsDone ? "выполнена" : "не выполнена")}\nДата изменения: {LastUpdate}";
-
+    public string GetFullInfo() => $"{Text}\nСтатус: {Status}\nДата изменения: {LastUpdate}";
 }

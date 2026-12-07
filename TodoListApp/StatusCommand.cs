@@ -1,4 +1,5 @@
-﻿usinusing System;
+﻿using System;
+
 
 public class StatusCommand : ICommand
 {
@@ -7,11 +8,19 @@ public class StatusCommand : ICommand
     public TodoStatus NewStatus { get; set; }
     public string FilePath { get; set; }
 
+   
     public void Execute()
     {
-        
-        TodoList.SetStatus(Index, NewStatus);
-        Console.WriteLine($"Статус изменен на {NewStatus}");
-        FileManager.SaveTodos(TodoList, FilePath);
+        TodoItem item = TodoList.GetItem(Index);
+        if (item != null)
+        {
+            item.SetStatus(NewStatus);
+            Console.WriteLine($"Статус задачи изменен на: {NewStatus}");
+            FileManager.SaveTodos(TodoList, FilePath);
+        }
+        else
+        {
+            Console.WriteLine("Задача не найдена.");
+        }
     }
-}
+} 
