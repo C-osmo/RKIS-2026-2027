@@ -2,7 +2,7 @@
 
 public static class CommandParser
 {
-    public static ICommand Parse(string inputString, TodoList todoList, Profile profile)
+    public static ICommand Parse(string inputString, TodoList todoList, Profile profile, string todoPath, string profilePath)
     {
         string[] parts = inputString.Split(' ', 3);
         string command = parts[0].ToLower();
@@ -15,11 +15,10 @@ public static class CommandParser
             case "exit":
                 return new ExitCommand();
 
-            case "profile":
-                return new ProfileCommand { Profile = profile };
+            case "profile": return new ProfileCommand { Profile = profile, FilePath = profilePath };
 
             case "add":
-                var addCmd = new AddCommand { TodoList = todoList };
+                var addCmd = new AddCommand { TodoList = todoList, FilePath = todoPath };
                 if (parts.Length >= 2)
                 {
                     string raw = inputString.Substring(4).Trim('"');
@@ -44,8 +43,8 @@ public static class CommandParser
                 if (parts.Length >= 2 && int.TryParse(parts[1], out int index))
                 {
                     if (command == "read") return new ReadCommand { TodoList = todoList, Index = index };
-                    if (command == "done") return new DoneCommand { TodoList = todoList, Index = index };
-                    if (command == "delete") return new DeleteCommand { TodoList = todoList, Index = index };
+                    if (command == "done") return new DoneCommand { TodoList = todoList, Index = index , FilePath = todoPath };
+                    if (command == "delete") return new DeleteCommand { TodoList = todoList, Index = index, FilePath = todoPath };
                 }
                 Console.WriteLine("Ошибка: неверный индекс.");
                 return null;
@@ -54,7 +53,7 @@ public static class CommandParser
                 if (parts.Length >= 3 && int.TryParse(parts[1], out int updIdx))
                 {
                     string newText = parts[2].Trim('"');
-                    return new UpdateCommand { TodoList = todoList, Index = updIdx, NewText = newText };
+                    return new UpdateCommand { TodoList = todoList, Index = updIdx, NewText = newText, FilePath = todoPath };
                 }
                 Console.WriteLine("Ошибка: неверный формат update <idx> \"text\"");
                 return null;

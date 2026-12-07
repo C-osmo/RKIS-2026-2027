@@ -4,7 +4,7 @@ public class TodoList
 {
     private TodoItem[] _items = new TodoItem[2];
     private int _count = 0;
-
+    public int Count => _count;
     public void Add(TodoItem item)
     {
         if (_count >= _items.Length)

@@ -6,7 +6,7 @@ public class AddCommand : ICommand
     public TodoList TodoList { get; set; }
     public string Text { get; set; }
     public bool IsMultiline { get; set; }
-
+    public string FilePath { get; set; }
     public void Execute()
     {
         if (IsMultiline)
@@ -37,5 +37,6 @@ public class AddCommand : ICommand
 
         TodoList.Add(new TodoItem(Text));
         Console.WriteLine("Задача добавлена.");
+        FileManager.SaveTodos(TodoList, FilePath);
     }
 }
