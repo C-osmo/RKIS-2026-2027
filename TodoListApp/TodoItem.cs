@@ -1,11 +1,18 @@
 ﻿using System;
-
+public enum TodoStatus
+{
+    NotStarted,
+    InProgress,
+    Completed, 
+    Postponed, 
+    Failed      
+}
 public class TodoItem
 {
     public string Text { get; set; }
     public bool IsDone { get; set; }
     public DateTime LastUpdate { get; set; }
-
+    public TodoStatus Status { get; set; }
     public TodoItem(string text)
     {
         Text = text;
