@@ -37,12 +37,15 @@ public static class FileManager
         {
             var item = todos.GetItem(i);
 
-          
             string safeText = item.Text.Replace("\r", "").Replace("\n", "\\n");
-            string isDoneStr = item.IsDone ? "true" : "false";
+
+           
+            string statusStr = item.Status.ToString();
+
             string dateStr = item.LastUpdate.ToString("yyyy-MM-ddTHH:mm:ss");
 
-            lines[i - 1] = $"{i - 1};\"{safeText}\";{isDoneStr};{dateStr}";
+            
+            lines[i - 1] = $"{i - 1};\"{safeText}\";{statusStr};{dateStr}";
         }
 
         File.WriteAllLines(filePath, lines);
@@ -59,20 +62,23 @@ public static class FileManager
         {
             if (string.IsNullOrWhiteSpace(line)) continue;
 
-         
             string[] parts = line.Split(';');
 
             if (parts.Length >= 4)
             {
-                
                 string textPart = string.Join(";", parts[1..^2]);
                 string cleanText = textPart.Trim('"').Replace("\\n", "\n");
 
-                bool isDone = bool.Parse(parts[^2]);
+              
+                TodoStatus status = Enum.Parse<TodoStatus>(parts[^2]);
+
                 DateTime lastUpdate = DateTime.Parse(parts[^1]);
 
                 TodoItem item = new TodoItem(cleanText);
-                item.IsDone = isDone;
+
+             
+                item.Status = status;
+
                 item.LastUpdate = lastUpdate;
 
                 list.Add(item);
