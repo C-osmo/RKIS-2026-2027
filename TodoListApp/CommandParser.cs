@@ -36,14 +36,19 @@ public static class CommandParser
                 viewCmd.ShowStatus = inputString.Contains("-s") || inputString.Contains("--status") || inputString.Contains("-a") || inputString.Contains("--all");
                 viewCmd.ShowDate = inputString.Contains("-d") || inputString.Contains("--update-date") || inputString.Contains("-a") || inputString.Contains("--all");
                 return viewCmd;
-
+            case "status":
+                
+                if (parts.Length >= 3 && int.TryParse(parts[1], out int statIdx) && Enum.TryParse(parts[2], true, out TodoStatus statEnum))
+                {
+                    return new StatusCommand { TodoList = todoList, Index = statIdx, NewStatus = statEnum, FilePath = todoPath };
+                }
+                Console.WriteLine("Ошибка: формат status <idx> <NotStarted|InProgress|Completed|Postponed|Failed>");
+                return null;
             case "read":
-            case "done":
             case "delete":
                 if (parts.Length >= 2 && int.TryParse(parts[1], out int index))
                 {
                     if (command == "read") return new ReadCommand { TodoList = todoList, Index = index };
-                    if (command == "done") return new DoneCommand { TodoList = todoList, Index = index , FilePath = todoPath };
                     if (command == "delete") return new DeleteCommand { TodoList = todoList, Index = index, FilePath = todoPath };
                 }
                 Console.WriteLine("Ошибка: неверный индекс.");
