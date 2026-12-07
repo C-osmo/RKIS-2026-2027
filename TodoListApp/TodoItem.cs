@@ -27,7 +27,7 @@ public class TodoItem
 
     public string GetShortInfo()
     {
-        
+
         string oneLine = Text.Replace("\r", "").Replace("\n", " ").Trim();
         if (oneLine.Length > 30) oneLine = oneLine.Substring(0, 30) + "...";
 
@@ -36,3 +36,5 @@ public class TodoItem
     }
 
     public string GetFullInfo() => $"{Text}\nСтатус: {(IsDone ? "выполнена" : "не выполнена")}\nДата изменения: {LastUpdate}";
+
+}
