@@ -1,8 +1,4 @@
-﻿using System;
-
-public class Class1
+﻿public interface ICommand
 {
-	public Class1()
-	{
-	}
+    void Execute();
 }
